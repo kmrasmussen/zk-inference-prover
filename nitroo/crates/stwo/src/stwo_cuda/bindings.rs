@@ -79,7 +79,7 @@ impl From<CirclePoint<SecureField>> for CirclePointSecureField {
     }
 }
 
-#[link(name = "stwo_cuda")]
+#[cfg_attr(feature = "cuda", link(name = "stwo_cuda"))]
 extern "C" {
     pub fn copy_uint32_t_vec_from_device_to_host(
         device_ptr: *const u32,

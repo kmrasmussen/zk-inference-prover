@@ -5,7 +5,7 @@ use crate::core::{
     fields::{m31::BaseField, qm31::SecureField},
 };
 
-#[link(name = "stwo_cuda")]
+#[cfg_attr(feature = "cuda", link(name = "stwo_cuda"))]
 extern "C" {
 
     pub fn verify_bitwise_xor_4_mults_init(
