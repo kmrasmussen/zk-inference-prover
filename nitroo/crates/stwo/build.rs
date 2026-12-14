@@ -1,5 +1,11 @@
 use std::path::PathBuf;
 fn main() {
+    // The CUDA library is built and linked only under the `cuda` feature, so a
+    // SIMD-only build needs neither the CUDA toolkit nor a GPU.
+    println!("cargo:rerun-if-env-changed=CARGO_FEATURE_CUDA");
+    if std::env::var_os("CARGO_FEATURE_CUDA").is_none() {
+        return;
+    }
     #[cfg(target_os = "macos")]
     std::process::exit(0);
     let dst = cmake::Config::new("src/stwo_cuda/cuda")

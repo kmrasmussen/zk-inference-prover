@@ -25,6 +25,9 @@ prover = ["std", "tracing/attributes"]
 parallel = ["rayon", "indexmap/rayon"]
 slow-tests = []
 tracing = []
+# Build and link the CUDA library (src/stwo_cuda/cuda). Without it no CUDA
+# toolkit is needed and only the SIMD and CPU backends can run.
+cuda = []
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
