@@ -44,6 +44,29 @@ pub mod spans;
 pub mod util;
 pub mod witread;
 
+// The prover's own kernels' symbols, for a build without the `cuda` feature:
+// each aborts if reached. See `stwo::cuda_abort_stubs`.
+#[cfg(not(feature = "cuda"))]
+mod nocuda_stubs {
+    stwo::cuda_abort_stubs!(
+        zk_acc_scan,
+        zk_acc_last,
+        zk_acc_stage2,
+        zk_acc_tok,
+        zk_flags_key_tile,
+        zk_witness_gen_pre_table,
+        zk_witness_gen_tables,
+        zk_witness_gen_sel,
+        zk_witness_gen_residual_stream,
+        zk_witness_gen_key_tile_tok,
+        zk_witness_gen_key_tile_grid,
+        zk_witness_gen_key_tile_chan,
+        zk_witness_gen_freivalds,
+        zk_witness_gen_dequant,
+        zk_witness_gen_attnout,
+    );
+}
+
 /// The dequant gadget's device witness generation, under the name `devacc.rs`
 /// still reaches it by. The file is `gadgets/dequant/device.rs` since #197.
 pub use gadgets::dequant::device as dev_dequant_witness_gen;
